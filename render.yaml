@@ -1,0 +1,15 @@
+previews:
+  generation: automatic
+services:
+  - type: web
+    runtime: node
+    name: pr-simple-server-name-change
+    repo: https://github.com/kwlockwo/simple-server
+    region: oregon
+    numInstances: 4
+    buildCommand: echo $TEST_SYNC && npm install
+    startCommand: node server.js
+    envVars:
+      - key: TEST_SYNC
+        sync: false
+      - fromGroup: my-blueprint-managed-group
